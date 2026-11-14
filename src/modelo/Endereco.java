@@ -1,4 +1,4 @@
-package Modelo;
+package modelo;
 
 public class Endereco {
     private String logradouro;

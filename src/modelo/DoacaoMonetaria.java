@@ -1,4 +1,4 @@
-package Modelo;
+package modelo;
 
 public class DoacaoMonetaria extends Doacao{
     private String formaPagamento;
