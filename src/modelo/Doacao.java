@@ -18,10 +18,6 @@ public abstract class Doacao {
         return id;
     }
 
-    public void setId(String id){
-        this.id = id;
-    }
-
     public Doador getDoador(){
         return doador;
     }
