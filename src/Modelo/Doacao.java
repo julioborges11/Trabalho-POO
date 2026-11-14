@@ -30,7 +30,7 @@ public abstract class Doacao {
         this.doador = doador;
     }
 
-    public InstituicaoParceira getInstituicao(InstituicaoParceira instituicao){
+    public InstituicaoParceira getInstituicao(){
         return instituicao;
     }
 
