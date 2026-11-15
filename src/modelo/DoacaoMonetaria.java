@@ -1,11 +1,12 @@
 package modelo;
 
 public class DoacaoMonetaria extends Doacao{
-    private String formaPagamento; //enum ao invés de String??
-    private double valor;
+    private enum FormaPagamento{PIX, BOLETO, CARTAO_CREDITO, CARTAO_DEBITO} //formas de pagamento aceitas
+    private final FormaPagamento formaPagamento;
+    private final double valor;
 
     public DoacaoMonetaria(String id, Doador doador, InstituicaoParceira instituicao,
-                           double valor, String formaPagamento){
+                           double valor, FormaPagamento formaPagamento){
         super(id, doador, instituicao);
         if(valor <= 0) throw new IllegalArgumentException("Valor precisa ser maior que 0");
         this.valor = valor;

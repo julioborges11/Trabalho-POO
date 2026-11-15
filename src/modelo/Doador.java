@@ -2,10 +2,11 @@ package modelo;
 
 public class Doador extends Usuario {
     private String cpf;
+    private static final int TAMANHO_CPF = 11;
 
     public Doador(String nome, String email, String cpf){
         super(nome, email);
-        if(cpf == null || cpf.isEmpty()) throw new IllegalArgumentException("CPF inválido");
+        if(cpf == null || cpf.isEmpty() || cpf.length() != TAMANHO_CPF) throw new IllegalArgumentException("CPF inválido");
         this.cpf = cpf;
     }
 

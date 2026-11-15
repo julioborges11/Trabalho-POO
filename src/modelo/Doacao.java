@@ -1,9 +1,9 @@
 package modelo;
 
 public abstract class Doacao {
-    private String id;
-    private Doador doador;
-    private InstituicaoParceira instituicao;
+    private final String id;
+    private final Doador doador;
+    private final InstituicaoParceira instituicao;
 
     public Doacao(String id, Doador doador, InstituicaoParceira instituicao){
         this.id = id;
@@ -22,15 +22,8 @@ public abstract class Doacao {
         return doador;
     }
 
-    public void setDoador(Doador doador){
-        this.doador = doador;
-    }
-
     public InstituicaoParceira getInstituicao(){
         return instituicao;
     }
 
-    public void setInstituicao(InstituicaoParceira instituicao){
-        this.instituicao = instituicao;
-    }
 }
