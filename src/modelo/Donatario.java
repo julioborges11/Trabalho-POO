@@ -10,7 +10,7 @@ public class Donatario extends Usuario{
 
     public Donatario(String nome, String email, String cpf, String dadosBancarios, String pix){
         super(nome, email);
-        if(cpf == null || cnpj.length() != TAMANHO_CPF || cpf.isEmpty()) throw new IllegalArgumentException("cpf inválido");
+        if(cpf == null || cpf.length() != TAMANHO_CPF || cpf.isEmpty()) throw new IllegalArgumentException("cpf inválido");
         this.cpf = cpf;
         if(dadosBancarios == null|| dadosBancarios.isEmpty()) throw new IllegalArgumentException("Dados inválidos");
         this.dadosBancarios = dadosBancarios; //para receber via TED - j

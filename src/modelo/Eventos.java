@@ -1,22 +1,23 @@
-package modelo;
+
+import java.math.BigDecimal;
 
 public abstract class Eventos implements EventosBeneficentes{
     private String Titulo;
     private BigDecimal metaArrecadacao;
     private StatusEventos status;
 
-    public Evento(String Titulo, BigDecimal metaArrecadacao) {
+    public Eventos(String Titulo, BigDecimal metaArrecadacao) {
         this.Titulo = Titulo;
         this.metaArrecadacao = metaArrecadacao;
-        this.status = StatusEvento.PLANEJADO;
+        this.status = StatusEventos.PLANEJADO;
     }
 
     @Override
     public void iniciar() {
-        if (this.status != StatusEvento.PLANEJADO) {
+        if (this.status != StatusEventos.PLANEJADO) {
             throw new IllegalStateException("Apenas eventos planejados podem ser iniciados.");
         }
-        this.status = StatusEvento.ATIVO;
+        this.status = StatusEventos.ATIVO;
     }
 
     @Override
@@ -24,7 +25,7 @@ public abstract class Eventos implements EventosBeneficentes{
         if (!isAtivo()) {
             throw new IllegalStateException("O evento não está ativo para ser encerrado.");
         }
-        this.status = StatusEvento.ENCERRADO;
+        this.status = StatusEventos.ENCERRADO;
         executarRegraDeEncerramento();
     }
 
@@ -35,7 +36,7 @@ public abstract class Eventos implements EventosBeneficentes{
 
     @Override
     public boolean isAtivo() {
-        return this.status == StatusEvento.ATIVO;
+        return this.status == StatusEventos.ATIVO;
     }
 
     protected abstract void executarRegraDeEncerramento();
