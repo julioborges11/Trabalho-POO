@@ -1,15 +1,33 @@
-
+package modelo;
 import java.math.BigDecimal;
+import java.util.Date;
+import java.time.LocalDateTime;
 
 public abstract class Eventos implements EventosBeneficentes{
     private String Titulo;
     private BigDecimal metaArrecadacao;
+    private LocalDateTime dataInicio;
+    private LocalDateTime dataFim;
     private StatusEventos status;
+    private String Causa;
 
-    public Eventos(String Titulo, BigDecimal metaArrecadacao) {
+
+
+    public Eventos(String Titulo, BigDecimal metaArrecadacao, LocalDateTime dataInicio, LocalDateTime dataFim, String Causa) {
+        if (dataFim.isBefore(dataInicio)) {
+            throw new IllegalArgumentException("A data de fim não pode ser anterior à data de início.");
+        }
         this.Titulo = Titulo;
         this.metaArrecadacao = metaArrecadacao;
+        this.dataInicio = dataInicio;
+        this.dataFim = dataFim;
         this.status = StatusEventos.PLANEJADO;
+        this.Causa = Causa;
+    }
+
+    public boolean estaDentroDoPrazo() {
+        LocalDateTime agora = LocalDateTime.now();
+        return !agora.isBefore(dataInicio) && !agora.isAfter(dataFim);
     }
 
     @Override
@@ -38,6 +56,32 @@ public abstract class Eventos implements EventosBeneficentes{
     public boolean isAtivo() {
         return this.status == StatusEventos.ATIVO;
     }
+
+    @Override 
+
+    public LocalDateTime getDataInicio(){
+        return dataInicio;
+    }
+
+    @Override 
+
+    public LocalDateTime getDataFim(){
+        return dataFim;
+    }
+
+    
+
+    @Override
+    public BigDecimal getMetaArrecadacao(){
+        return metaArrecadacao;
+    } 
+    @Override
+    public void cancelar(){
+        this.status = StatusEventos.CANCELADO;
+        executarRegraDeEncerramento();
+    }
+
+
 
     protected abstract void executarRegraDeEncerramento();
 }

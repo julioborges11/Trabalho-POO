@@ -1,4 +1,4 @@
-
+package modelo;
 
 public class Doador extends Usuario {
     private String cpf;

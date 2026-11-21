@@ -1,6 +1,10 @@
+package modelo;
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
 
 public interface EventosBeneficentes {
+
     void iniciar(); // para iniciar o evento no sistema
     void encerrar(); // encerra o evento
     void cancelar(); // cancelamento do evento
@@ -8,7 +12,7 @@ public interface EventosBeneficentes {
     BigDecimal getMetaArrecadacao(); 
     boolean isAtivo();
     boolean atingiuMeta();
-    String getDataInicio(); // Data de inicio
-    String getDataFim();
+    LocalDateTime getDataInicio(); // Data de inicio
+    LocalDateTime getDataFim();
 
 }
