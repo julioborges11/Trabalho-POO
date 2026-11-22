@@ -1,5 +1,8 @@
 package modelo;
 
+import Excecao.DadosInvalidosException;
+import Excecao.DocumentoInvalidoException;
+
 public class Donatario extends Usuario{
     private String cpf;
     private String dadosBancarios;
@@ -10,11 +13,11 @@ public class Donatario extends Usuario{
 
     public Donatario(String nome, String email, String cpf, String dadosBancarios, String pix){
         super(nome, email);
-        if(cpf == null || cpf.length() != TAMANHO_CPF || cpf.isEmpty()) throw new IllegalArgumentException("cpf inválido");
+        if(cpf == null || cpf.length() != TAMANHO_CPF || cpf.isEmpty()) throw new DocumentoInvalidoException("CPF", cpf, "cpf não pode ser vazio");
         this.cpf = cpf;
-        if(dadosBancarios == null|| dadosBancarios.isEmpty()) throw new IllegalArgumentException("Dados inválidos");
+        if(dadosBancarios == null|| dadosBancarios.isEmpty()) throw new DadosInvalidosException("Dados bancários", "Dados bancários não podem ser vazios");
         this.dadosBancarios = dadosBancarios; //para receber via TED - j
-        if(pix == null|| pix.isEmpty()) throw new IllegalArgumentException("Pix inválido");
+        if(pix == null|| pix.isEmpty()) throw new DadosInvalidosException("Pix", "Chave pix inválida");
         this.pix = pix; // para receber via pix - j
     }
 

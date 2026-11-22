@@ -1,5 +1,7 @@
 package modelo;
 
+import Excecao.ValorDoacaoInvalido;
+
 public class DoacaoMonetaria extends Doacao{
     private enum FormaPagamento{PIX, BOLETO, CARTAO_CREDITO, CARTAO_DEBITO} //formas de pagamento aceitas
     private final FormaPagamento formaPagamento;
@@ -8,7 +10,7 @@ public class DoacaoMonetaria extends Doacao{
     public DoacaoMonetaria(String id, Doador doador, InstituicaoParceira instituicao,
                            double valor, FormaPagamento formaPagamento){
         super(id, doador, instituicao);
-        if(valor <= 0) throw new IllegalArgumentException("Valor precisa ser maior que 0");
+        if(valor <= 0) throw new ValorDoacaoInvalido(valor, 10);
         this.valor = valor;
         this.formaPagamento = formaPagamento;
     }
