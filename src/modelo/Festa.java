@@ -20,7 +20,7 @@ public class Festa extends Eventos {
         return qtdConvidados;
 
     }
-    @Override
+    
     public BigDecimal calcularTotalArrecadado() {
         return valorEntrada.multiply(BigDecimal.valueOf(qtdConvidados));
     }
