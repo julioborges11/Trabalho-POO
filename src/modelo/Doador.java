@@ -1,6 +1,6 @@
 package modelo;
 
-import excecao.DocumentoInvalidoException;
+import excecao.DadosInvalidosException;
 
 public class Doador extends Usuario {
     private String cpf;
@@ -8,7 +8,8 @@ public class Doador extends Usuario {
 
     public Doador(String nome, String email, String cpf){
         super(nome, email);
-        if(cpf == null || cpf.isEmpty() || cpf.length() != TAMANHO_CPF) throw new DocumentoInvalidoException("CPF", cpf,"cpf não pode sera vazio");
+        if(cpf == null || cpf.isBlank()) throw new DadosInvalidosException("CPF", cpf,"cpf não pode sera vazio");
+        if(cpf.length() != TAMANHO_CPF) throw new DadosInvalidosException("CPF", cpf, "deve ter " + TAMANHO_CPF + " dígitos");
         this.cpf = cpf;
     }
 

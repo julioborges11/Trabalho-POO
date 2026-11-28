@@ -1,18 +1,17 @@
 package modelo;
 
-import excecao.ValorDoacaoInvalido;
-
-import java.math.BigDecimal;
+import excecao.ValorDoacaoInvalidoException;
 
 public class DoacaoMonetaria extends Doacao{
-    private enum FormaPagamento{PIX, BOLETO, CARTAO_CREDITO, CARTAO_DEBITO} //formas de pagamento aceitas
+    public enum FormaPagamento{PIX, BOLETO, CARTAO_CREDITO, CARTAO_DEBITO} //formas de pagamento aceitas
     private final FormaPagamento formaPagamento;
     private final double valor;
+    public static final int VALOR_MINIMO = 5;
 
     public DoacaoMonetaria(String id, Doador doador, Campanha campanha,
                            double valor, FormaPagamento formaPagamento){
         super(id, doador, campanha);
-        if(valor < 0) throw new ValorDoacaoInvalido(valor, 10);
+        if(valor < VALOR_MINIMO) throw new ValorDoacaoInvalidoException(valor, VALOR_MINIMO);
         this.valor = valor;
         this.formaPagamento = formaPagamento;
     }

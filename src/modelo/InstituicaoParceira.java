@@ -1,7 +1,6 @@
 package modelo;
 
 import excecao.DadosInvalidosException;
-import excecao.DocumentoInvalidoException;
 
 public class InstituicaoParceira extends Usuario {
     private String cnpj;
@@ -12,7 +11,7 @@ public class InstituicaoParceira extends Usuario {
 
     public InstituicaoParceira(String nome, String email, String cnpj, String dadosBancarios, String pix){
         super(nome, email);
-        if(cnpj == null || cnpj.length() != TAMANHO_CNPJ || cnpj.isEmpty()) throw new DocumentoInvalidoException("CNPJ", cnpj, "CNPJ não pode ser vazio");
+        if(cnpj == null || cnpj.length() != TAMANHO_CNPJ || cnpj.isEmpty()) throw new DadosInvalidosException("CNPJ", cnpj, "CNPJ não pode ser vazio");
         this.cnpj = cnpj;
         if(dadosBancarios == null|| dadosBancarios.isEmpty()) throw new DadosInvalidosException("Dados bancários", "Dados bancários não pode ser vazio");
         this.dadosBancarios = dadosBancarios; //para receber via TED - j
@@ -27,7 +26,7 @@ public class InstituicaoParceira extends Usuario {
     }
 
     public void setDocumento(String novoCNPJ){
-         if(novoCNPJ == null || novoCNPJ.isEmpty()) throw new DocumentoInvalidoException("CNPJ", novoCNPJ, "CNPJ não pode ser vazio");
+         if(novoCNPJ == null || novoCNPJ.isEmpty()) throw new DadosInvalidosException("CNPJ", novoCNPJ, "CNPJ não pode ser vazio");
         this.cnpj = novoCNPJ; //A Instituição pode mudar de responsável - j
     }
     
