@@ -24,6 +24,7 @@ public abstract class Eventos implements EventosBeneficentes{
         this.status = StatusEventos.PLANEJADO;
         this.Causa = Causa;
     }
+    
 
     public boolean estaDentroDoPrazo() {
         LocalDateTime agora = LocalDateTime.now();

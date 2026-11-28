@@ -33,5 +33,7 @@ public abstract class Usuario {
     //classe abstrata não precisa ser inicializada
     public abstract String getTipoUsuario();
     public abstract String getDocumento(); //forma que encontrei para separar CPF e CNPJ
+
+    
 }
 
