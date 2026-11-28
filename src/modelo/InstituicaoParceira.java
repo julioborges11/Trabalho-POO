@@ -1,7 +1,7 @@
 package modelo;
 
-import Excecao.DadosInvalidosException;
-import Excecao.DocumentoInvalidoException;
+import excecao.DadosInvalidosException;
+import excecao.DocumentoInvalidoException;
 
 public class InstituicaoParceira extends Usuario {
     private String cnpj;

@@ -1,4 +1,4 @@
-package Excecao;
+package excecao;
 
 public class DocumentoInvalidoException extends PlataformaDoacaoException{
     private final String motivo;

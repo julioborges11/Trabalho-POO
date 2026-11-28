@@ -1,6 +1,6 @@
 package modelo;
 
-import Excecao.DocumentoInvalidoException;
+import excecao.DocumentoInvalidoException;
 
 public class Doador extends Usuario {
     private String cpf;

@@ -1,4 +1,4 @@
-package Excecao;
+package excecao;
 
 public class ValorDoacaoInvalido extends PlataformaDoacaoException {
     private final double valorInformado;

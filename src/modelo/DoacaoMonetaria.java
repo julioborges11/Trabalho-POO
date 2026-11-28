@@ -1,6 +1,6 @@
 package modelo;
 
-import Excecao.ValorDoacaoInvalido;
+import excecao.ValorDoacaoInvalido;
 
 public class DoacaoMonetaria extends Doacao{
     private enum FormaPagamento{PIX, BOLETO, CARTAO_CREDITO, CARTAO_DEBITO} //formas de pagamento aceitas

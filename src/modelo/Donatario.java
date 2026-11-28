@@ -1,7 +1,7 @@
 package modelo;
 
-import Excecao.DadosInvalidosException;
-import Excecao.DocumentoInvalidoException;
+import excecao.DadosInvalidosException;
+import excecao.DocumentoInvalidoException;
 
 public class Donatario extends Usuario{
     private String cpf;
@@ -45,5 +45,7 @@ public class Donatario extends Usuario{
     public String getTipoUsuario(){
         return "Donatario (Pessoa solicitante)";
     }
+
+    
 
 }

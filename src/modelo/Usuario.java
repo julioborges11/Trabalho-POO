@@ -1,6 +1,6 @@
 package modelo;
 
-import Excecao.DadosInvalidosException;
+import excecao.DadosInvalidosException;
 
 public abstract class Usuario {
     private String nome;
@@ -30,7 +30,6 @@ public abstract class Usuario {
         if(nome == null || nome.isEmpty()) throw new DadosInvalidosException("Nome", "Nome não pode ser vazio");
         this.nome = nome;
     }
-
     //classe abstrata não precisa ser inicializada
     public abstract String getTipoUsuario();
     public abstract String getDocumento(); //forma que encontrei para separar CPF e CNPJ

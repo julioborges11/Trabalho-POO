@@ -1,4 +1,4 @@
-package Excecao;
+package excecao;
 
 public class DadosInvalidosException extends PlataformaDoacaoException{
     private final String campo;
