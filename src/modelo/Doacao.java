@@ -3,15 +3,14 @@ package modelo;
 public abstract class Doacao {
     private final String id;
     private final Doador doador;
-    private final InstituicaoParceira instituicao;
+    private final Campanha campanha; //doacoes direcionadas a campanhas -f
 
-    public Doacao(String id, Doador doador, InstituicaoParceira instituicao){
+    public Doacao(String id, Doador doador, Campanha campanha){
         this.id = id;
         this.doador = doador;
-        this.instituicao = instituicao;
+        this.campanha = campanha;
     }
 
-    public abstract double valorDoacao();
     public abstract String getDetalhesDoacao();
 
     public String getId(){
@@ -22,8 +21,10 @@ public abstract class Doacao {
         return doador;
     }
 
-    public InstituicaoParceira getInstituicao(){
-        return instituicao;
+    public Campanha getCampanha(){
+        return this.campanha;
     }
+
+    public abstract TipoDoacao getTipo();
 
 }

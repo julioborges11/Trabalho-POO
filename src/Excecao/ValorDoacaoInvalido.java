@@ -1,5 +1,7 @@
 package excecao;
 
+import java.math.BigDecimal;
+
 public class ValorDoacaoInvalido extends PlataformaDoacaoException {
     private final double valorInformado;
     private final double valorMinimo;
