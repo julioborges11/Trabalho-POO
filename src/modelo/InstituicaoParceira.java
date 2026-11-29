@@ -9,8 +9,9 @@ public class InstituicaoParceira extends Usuario {
     private String dadosBancarios;
     private String pix;
     private static final int TAMANHO_CNPJ = 14; //evitar números mágicos
+    private String causa;
 
-    public InstituicaoParceira(String nome, String email, String cnpj, String dadosBancarios, String pix){
+    public InstituicaoParceira(String nome, String email, String cnpj, String dadosBancarios, String pix, String causa){
         super(nome, email);
         if(cnpj == null || cnpj.length() != TAMANHO_CNPJ || cnpj.isEmpty()) throw new DocumentoInvalidoException("CNPJ", cnpj, "CNPJ não pode ser vazio");
         this.cnpj = cnpj;
@@ -18,6 +19,7 @@ public class InstituicaoParceira extends Usuario {
         this.dadosBancarios = dadosBancarios; //para receber via TED - j
         if(pix == null|| pix.isEmpty()) throw new DadosInvalidosException("Pix", "Chave pix inválida");
         this.pix = pix; // para receber via pix - j
+        this.causa = causa;
     }
 
 
@@ -46,8 +48,13 @@ public class InstituicaoParceira extends Usuario {
         this.dadosBancarios = dadosBancarios; // pode mudar, se mudar de banco - j
     }
 
+    public String getCausa(){
+        return causa;
+    }
+
+
     @Override
     public String getTipoUsuario(){
-        return "ONG"; //criar mais tipos de instituições parceiras?
+        return "Instituição"; //criar mais tipos de instituições parceiras?
     }
 }

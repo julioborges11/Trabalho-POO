@@ -5,8 +5,8 @@ import java.time.LocalDate;
 import java.util.*;
 import java.math.RoundingMode;
 
-import Excecao.CampanhaCanceladaException;
-import Excecao.CampanhaEncerradaException;
+import excecao.CampanhaCanceladaException;
+import excecao.CampanhaEncerradaException;
 
 public class Campanha {
 
