@@ -56,8 +56,8 @@ public class GerenciadorUsuarios {
     }
 
     
-    public void cadastrarInstituicao(String nome, String email, String cnpj, String dadosBancarios, String pix) {
-        usuariosCadastrados.add(new InstituicaoParceira(nome, email, cnpj, dadosBancarios, pix));
+    public void cadastrarInstituicao(String nome, String email, String cnpj, String dadosBancarios, String pix, String causa) {
+        usuariosCadastrados.add(new InstituicaoParceira(nome, email, cnpj, dadosBancarios, pix, causa));
     }
     
     public List<Usuario> buscarBeneficiariosPorNome(String termoBusca) {

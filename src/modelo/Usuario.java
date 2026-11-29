@@ -7,7 +7,7 @@ public abstract class Usuario {
     private String email;
 
     public Usuario(String nome, String email){
-        if(nome == null || nome.isEmpty()) throw new DadosInvalidosException("Nome", "Nome não pode ser vazio");
+        if(nome == null || nome.isEmpty()) throw new DadosInvalidosException("Nome", "não pode ser vazio");
 
         this.nome = nome;
         this.email = email;
@@ -25,14 +25,13 @@ public abstract class Usuario {
         return nome;
     }
 
-    //não sei se realmente precisa desse setNome
     public void setNome(String nome) {
-        if(nome == null || nome.isEmpty()) throw new DadosInvalidosException("Nome", "Nome não pode ser vazio");
+        if(nome == null || nome.isEmpty()) throw new DadosInvalidosException("Nome", "não pode ser vazio");
         this.nome = nome;
     }
-    //classe abstrata não precisa ser inicializada
+
     public abstract String getTipoUsuario();
-    public abstract String getDocumento(); //forma que encontrei para separar CPF e CNPJ
+    public abstract String getDocumento();
 
     
 }
