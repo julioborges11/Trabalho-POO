@@ -1,7 +1,6 @@
 package modelo;
 
 import excecao.DadosInvalidosException;
-import excecao.DocumentoInvalidoException;
 
 public class Donatario extends Usuario{
     private String cpf;
@@ -13,7 +12,9 @@ public class Donatario extends Usuario{
 
     public Donatario(String nome, String email, String cpf, String dadosBancarios, String pix){
         super(nome, email);
-        if(cpf == null || cpf.length() != TAMANHO_CPF || cpf.isEmpty()) throw new DocumentoInvalidoException("CPF", cpf, "cpf não pode ser vazio");
+        if(cpf == null || cpf.isEmpty()) throw new DadosInvalidosException("CPF", cpf, "cpf não pode ser vazio");
+        if(cpf.length() != TAMANHO_CPF) throw new DadosInvalidosException("CPF", cpf, "deve ter " + TAMANHO_CPF + " dígitos");
+        this.cpf = cpf;
         this.cpf = cpf;
         if(dadosBancarios == null|| dadosBancarios.isEmpty()) throw new DadosInvalidosException("Dados bancários", "Dados bancários não podem ser vazios");
         this.dadosBancarios = dadosBancarios; //para receber via TED - j

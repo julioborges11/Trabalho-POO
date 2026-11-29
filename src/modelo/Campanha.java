@@ -32,11 +32,11 @@ public class Campanha {
             throw new IllegalArgumentException("A data de fim não pode ser anterior à data de início.");
         }
 
-        if(metaItens < 0)
-            throw new IllegalArgumentException("A meta de itens deve ser >= 0!");
+        if(metaItens <= 0)
+            throw new IllegalArgumentException("A meta de itens deve ser > 0!");
 
-        if(metaMonetaria.compareTo(BigDecimal.ZERO) < 0)
-            throw new IllegalArgumentException("A meta monetaria deve ser >= 0");
+        if(metaMonetaria.compareTo(BigDecimal.ZERO) <= 0)
+            throw new IllegalArgumentException("A meta monetaria deve ser > 0");
 
         this.id = id;
         this.titulo = titulo;
@@ -53,7 +53,7 @@ public class Campanha {
     }
 
     public void setTitulo(String titulo) {
-        if(titulo.isBlank() || titulo == null)
+        if(titulo == null || titulo.isBlank())
             throw new IllegalArgumentException("O titulo não pode ser nulo ou vazio!");
         this.titulo = titulo;
     }
@@ -63,7 +63,7 @@ public class Campanha {
     }
 
     public void setMotivo(String motivo) {
-        if(motivo.isBlank() || motivo == null)
+        if(motivo == null || motivo.isBlank())
             throw new IllegalArgumentException("A descrição não pode ser nula ou vazia!");
         this.motivo = motivo;
     }
