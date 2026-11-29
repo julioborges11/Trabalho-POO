@@ -1,4 +1,9 @@
-package modelo;
+package gerenciadores;
+
+import modelo.Doador;
+import modelo.Donatario;
+import modelo.InstituicaoParceira;
+import modelo.Usuario;
 
 import java.util.ArrayList;
 import java.util.List;

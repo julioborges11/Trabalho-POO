@@ -1,8 +1,9 @@
 package modelo;
 
+import contrato.CriadorCampanha;
 import excecao.DadosInvalidosException;
 
-public class Donatario extends PessoaFisica{
+public class Donatario extends PessoaFisica implements CriadorCampanha {
     private String dadosBancarios;
     private String pix;
 

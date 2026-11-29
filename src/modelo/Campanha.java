@@ -9,11 +9,12 @@ import excecao.CampanhaCanceladaException;
 import excecao.CampanhaEncerradaException;
 import excecao.CampanhaException;
 import excecao.CampanhaException.Motivo;
+import contrato.CriadorCampanha;
 
 public class Campanha {
 
     private final String id;
-    private final Donatario criador;
+    private final CriadorCampanha criador;
     private List<Doacao> doacoes;
     private String titulo;
     private String motivo;
@@ -24,7 +25,7 @@ public class Campanha {
     private final BigDecimal metaMonetaria;
     private final int metaItens;
 
-    public Campanha(String id, String titulo, String motivo, Donatario criador, LocalDate dataInicio, LocalDate dataFim, int metaItens, BigDecimal metaMonetaria){
+    public Campanha(String id, String titulo, String motivo, CriadorCampanha criador, LocalDate dataInicio, LocalDate dataFim, int metaItens, BigDecimal metaMonetaria){
 
         if (titulo == null || titulo.isBlank() || motivo == null || motivo.isBlank()) {
             throw new IllegalArgumentException("Não deixe o motivo ou o título vazios.");
@@ -108,7 +109,7 @@ public class Campanha {
             if(status == CampanhaStatus.INATIVA)
                 throw new CampanhaException(this.titulo, Motivo.ENCERRADA);
             else
-                throw new CampanhaCanceladaException("A campanha já foi cancelada!");
+                throw new CampanhaException(titulo, Motivo.CANCELADA);
         }
     }
 
@@ -116,7 +117,7 @@ public class Campanha {
         return status;
     }
 
-    public Donatario getCriador() {
+    public CriadorCampanha getCriador() {
         return criador;
     }
 
@@ -129,10 +130,10 @@ public class Campanha {
             throw new IllegalArgumentException("A data de inicio deve ser anterior à data de encerramento!");
 
         if(status == CampanhaStatus.INATIVA)
-            throw new CampanhaEncerradaException("A campanha já foi encerrada, não foi possivel setar a data de inicio!");
+            throw new CampanhaException(titulo, Motivo.ENCERRADA);
 
         if(status == CampanhaStatus.CANCELADA)
-            throw new CampanhaCanceladaException("A campanha foi cancelada, não foi possivel setar a data de inicio!");
+            throw new CampanhaException(titulo, Motivo.CANCELADA);
 
         this.dataInicio = dataInicio;
     }
@@ -146,10 +147,10 @@ public class Campanha {
             throw new IllegalArgumentException("A data de encerramento deve ser posterior a data de inicio!");
 
         if(status == CampanhaStatus.INATIVA)
-            throw new CampanhaEncerradaException("A campanha já foi encerrada, não foi possivel setar a data de encerramento!");
+            throw new CampanhaException(titulo, Motivo.ENCERRADA);
 
         if(status == CampanhaStatus.CANCELADA)
-            throw new CampanhaCanceladaException("A campanha foi cancelada, não foi possivel setar a data de encerramento!");
+            throw new CampanhaException(titulo, Motivo.CANCELADA);
 
         this.dataFim = dataFim;
     }
@@ -165,11 +166,11 @@ public class Campanha {
     public void addDoacao(Doacao doacao){
 
         if(status == CampanhaStatus.INATIVA || status == CampanhaStatus.CANCELADA){
-            throw new CampanhaEncerradaException("Esta campanha já foi encerrada, não foi possível adicionar a doação!");
+            throw new CampanhaException(titulo, Motivo.ENCERRADA);
         }
 
         if(doacao == null){
-            throw new IllegalArgumentException("Doação invalida!");
+            throw new IllegalArgumentException("Doação não pode ser nulo!");
         }
 
         doacoes.add(doacao);

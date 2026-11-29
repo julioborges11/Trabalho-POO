@@ -3,7 +3,6 @@ package modelo;
 import excecao.ValorDoacaoInvalidoException;
 
 public class DoacaoMonetaria extends Doacao{
-    public enum FormaPagamento{PIX, BOLETO, CARTAO_CREDITO, CARTAO_DEBITO} //formas de pagamento aceitas
     private final FormaPagamento formaPagamento;
     private final double valor;
     public static final int VALOR_MINIMO = 5;
