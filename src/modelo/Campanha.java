@@ -5,6 +5,8 @@ import java.time.LocalDate;
 import java.util.*;
 import java.math.RoundingMode;
 
+import excecao.CampanhaCanceladaException;
+import excecao.CampanhaEncerradaException;
 import excecao.CampanhaException;
 import excecao.CampanhaException.Motivo;
 
