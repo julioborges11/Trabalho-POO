@@ -6,7 +6,6 @@ public abstract class ItemDoacao {
 
     public ItemDoacao(String descricao) {
         this.descricao = descricao;
-        this.resumo = resumo;
     }
     public String getDescricao() {
         return descricao;
