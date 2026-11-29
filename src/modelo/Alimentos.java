@@ -1,5 +1,7 @@
 package modelo;
 
+import excecao.ItemVencidoException;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -12,6 +14,7 @@ public class Alimentos extends ItemDoacao {
     public Alimentos(String Descricao, String nome, LocalDate validade){
         super(Descricao);
         this.nome = nome;
+        if(validade.isBefore(LocalDate.now())) throw new ItemVencidoException(nome, validade);
         this.validade = validade;
     }
     public boolean estaValido() {

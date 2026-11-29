@@ -5,8 +5,8 @@ import java.time.LocalDate;
 import java.util.*;
 import java.math.RoundingMode;
 
-import excecao.CampanhaCanceladaException;
-import excecao.CampanhaEncerradaException;
+import excecao.CampanhaException;
+import excecao.CampanhaException.Motivo;
 
 public class Campanha {
 
@@ -82,10 +82,10 @@ public class Campanha {
                 throw new IllegalStateException("A campanha já está ativa!");
             }
             else if(status == CampanhaStatus.INATIVA){
-                throw new CampanhaEncerradaException("A campanha já foi encerrada!");
+                throw new CampanhaException(this.titulo, Motivo.ENCERRADA);
             }
             else{
-                throw new CampanhaCanceladaException("A campanha foi cancelada!");
+                throw new CampanhaException(this.titulo, Motivo.CANCELADA);
             }
 
         }
@@ -104,7 +104,7 @@ public class Campanha {
         }
         else{
             if(status == CampanhaStatus.INATIVA)
-                throw new CampanhaEncerradaException("A campanha já está inativa!");
+                throw new CampanhaException(this.titulo, Motivo.ENCERRADA);
             else
                 throw new CampanhaCanceladaException("A campanha já foi cancelada!");
         }
