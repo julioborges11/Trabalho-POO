@@ -10,10 +10,11 @@ public abstract class Eventos implements EventosBeneficentes{
     private LocalDateTime dataFim;
     private StatusEventos status;
     private String Causa;
+    private BigDecimal valorArrecadado;
 
 
 
-    public Eventos(String Titulo, BigDecimal metaArrecadacao, LocalDateTime dataInicio, LocalDateTime dataFim, String Causa) {
+    public Eventos(String Titulo, BigDecimal metaArrecadacao, LocalDateTime dataInicio, LocalDateTime dataFim, String Causa, BigDecimal valorArrecadado) {
         if (dataFim.isBefore(dataInicio)) {
             throw new IllegalArgumentException("A data de fim não pode ser anterior à data de início.");
         }
@@ -23,12 +24,19 @@ public abstract class Eventos implements EventosBeneficentes{
         this.dataFim = dataFim;
         this.status = StatusEventos.PLANEJADO;
         this.Causa = Causa;
+        this.valorArrecadado = valorArrecadado;
     }
     
 
     public boolean estaDentroDoPrazo() {
         LocalDateTime agora = LocalDateTime.now();
         return !agora.isBefore(dataInicio) && !agora.isAfter(dataFim);
+    }
+
+    @Override 
+
+    public StatusEventos getStatusEvento(){
+        return status;
     }
 
     @Override
@@ -40,13 +48,14 @@ public abstract class Eventos implements EventosBeneficentes{
     }
 
     @Override
-    public final void encerrar() {
+    public void encerrar() {
         if (!isAtivo()) {
             throw new IllegalStateException("O evento não está ativo para ser encerrado.");
         }
         this.status = StatusEventos.ENCERRADO;
         executarRegraDeEncerramento();
     }
+
 
     @Override
     public boolean atingiuMeta() {
@@ -70,7 +79,9 @@ public abstract class Eventos implements EventosBeneficentes{
         return dataFim;
     }
 
-    
+    public void setValorArrecadado(BigDecimal ValorArrecadado){
+        this.valorArrecadado = ValorArrecadado;
+    }
 
     @Override
     public BigDecimal getMetaArrecadacao(){

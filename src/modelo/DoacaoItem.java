@@ -3,7 +3,7 @@ package modelo;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DoacaoItem<T extends ItemDoacao> extends Doacao {
+public class DoacaoItem<T extends Item> extends Doacao {
 
     private final T item;
 

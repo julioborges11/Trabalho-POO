@@ -1,10 +1,10 @@
 package modelo;
 
-public abstract class ItemDoacao {
+public abstract class Item {
     private String descricao;
     private String resumo;
 
-    public ItemDoacao(String descricao) {
+    public Item(String descricao) {
         this.descricao = descricao;
     }
     public String getDescricao() {

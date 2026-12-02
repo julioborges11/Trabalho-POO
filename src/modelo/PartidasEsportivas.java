@@ -11,11 +11,11 @@ public class PartidasEsportivas extends Eventos {
     private String time1;
     private String time2;
     private int Publico;
-    private List<ItemDoacao> entradas;
+    private List<Item> entradas;
 
 
-    public PartidasEsportivas(String Titulo, BigDecimal metaArrecadacao, LocalDateTime dataInicio, LocalDateTime dataFim, String Esporte,  String Causa, String time1, String time2, double valorIngresso) {
-        super(Titulo, metaArrecadacao, dataInicio, dataFim, Causa);
+    public PartidasEsportivas(String Titulo, BigDecimal metaArrecadacao, LocalDateTime dataInicio, LocalDateTime dataFim, String Esporte,  String Causa, BigDecimal valorArrecadado, String time1, String time2, double valorIngresso) {
+        super(Titulo, metaArrecadacao, dataInicio, dataFim, Causa, valorArrecadado);
         this.Esporte = Esporte;
         this.time1 = time1;
         this.time2 = time2;
@@ -24,22 +24,54 @@ public class PartidasEsportivas extends Eventos {
     }
 
 
+
+    @Override
+protected void executarRegraDeEncerramento() {
+    setValorArrecadado(calcularTotalArrecadado());
+}
+
     @Override
     public BigDecimal calcularTotalArrecadado() {
-        return null;
+        BigDecimal total = BigDecimal.ZERO;
+
+    
+    for (Item item : this.entradas) {
+        if (item instanceof Dinheiro) {
+            Dinheiro d = (Dinheiro) item;
+            total = total.add(d.getValor());
+        }
     }
+
+    if (this.valorIngresso > 0 && this.Publico > 0) {
+        BigDecimal bilheteria = BigDecimal.valueOf(this.valorIngresso).multiply(BigDecimal.valueOf(this.Publico));
+        total = total.add(bilheteria);
+    }
+
+    return total;
+}
 
     @Override
-    protected void executarRegraDeEncerramento() {
-        throw new UnsupportedOperationException("Unimplemented method 'executarRegraDeEncerramento'");
-    }
-    public void registrarEntrada(ItemDoacao item) {
-        this.entradas.add(item);
+    public void encerrar() {
+        super.encerrar();
+        
+        if (getStatusEvento() == StatusEventos.ENCERRADO) {
+            setValorArrecadado(calcularTotalArrecadado());
+        }
     }
 
-    public List<ItemDoacao> getEntradas() {
+    public void registrarEntrada(Item item) {
+    if (item != null) {
+        this.entradas.add(item);
+        this.Publico++;
+    }
+}
+
+    public List<Item> getEntradas() {
         return new ArrayList<>(this.entradas);
     }
+
+
+    
 }
 
 

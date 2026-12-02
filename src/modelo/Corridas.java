@@ -7,8 +7,8 @@ public class Corridas extends Eventos {
     private BigDecimal valorEntrada;
     private float Distancia;
 
-    public Corridas(String Titulo, BigDecimal metaArrecadacao, LocalDateTime dataInicio, LocalDateTime dataFim, int qtdCorredores,  String Causa, BigDecimal valorEntrada, float Distancia) {
-        super(Titulo, metaArrecadacao, dataInicio, dataFim, Causa);
+    public Corridas(String Titulo, BigDecimal metaArrecadacao, LocalDateTime dataInicio, LocalDateTime dataFim, int qtdCorredores,  String Causa, BigDecimal valorEntrada, BigDecimal valorArrecadado, float Distancia) {
+        super(Titulo, metaArrecadacao, dataInicio, dataFim, Causa, valorArrecadado);
         this.qtdCorredores = qtdCorredores;
         this.valorEntrada = valorEntrada;
         this.Distancia = Distancia;
@@ -34,6 +34,15 @@ public class Corridas extends Eventos {
     @Override
     public BigDecimal calcularTotalArrecadado() {
         return valorEntrada.multiply(BigDecimal.valueOf(qtdCorredores));
+    }
+
+    @Override
+    public void encerrar() {
+        super.encerrar();
+        
+        if (getStatusEvento() == StatusEventos.ENCERRADO) {
+            setValorArrecadado(calcularTotalArrecadado());
+        }
     }
 
     @Override

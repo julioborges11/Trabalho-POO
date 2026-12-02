@@ -5,7 +5,7 @@ import excecao.ItemVencidoException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-public class Alimentos extends ItemDoacao {
+public class Alimentos extends Item {
     
     String nome;
     LocalDate validade;

@@ -4,5 +4,6 @@ public enum StatusEventos{
     PLANEJADO,
     ATIVO,
     ENCERRADO,
-    CANCELADO
+    CANCELADO, 
+    EM_BREVE
 }

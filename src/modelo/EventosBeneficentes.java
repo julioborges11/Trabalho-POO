@@ -11,6 +11,7 @@ public interface EventosBeneficentes {
     BigDecimal calcularTotalArrecadado();
     BigDecimal getMetaArrecadacao(); 
     boolean isAtivo();
+    StatusEventos getStatusEvento();
     boolean atingiuMeta();
     LocalDateTime getDataInicio(); // Data de inicio
     LocalDateTime getDataFim();

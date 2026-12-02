@@ -9,8 +9,8 @@ public class Rifas extends Eventos {
 
      private List<BilheteRifa> BilheteDaRifa; 
 
-     public Rifas(String Titulo, BigDecimal metaArrecadacao, LocalDateTime dataInicio, LocalDateTime dataFim, String Causa) {
-       super(Titulo, metaArrecadacao, dataInicio, dataFim, Causa);
+     public Rifas(String Titulo, BigDecimal metaArrecadacao, LocalDateTime dataInicio, LocalDateTime dataFim, String Causa, BigDecimal valorArrecadado) {
+       super(Titulo, metaArrecadacao, dataInicio, dataFim, Causa, valorArrecadado);
 
        this.BilheteDaRifa = new ArrayList<>();
     }

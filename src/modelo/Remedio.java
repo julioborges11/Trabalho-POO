@@ -3,7 +3,7 @@ package modelo;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-public class Remedio extends ItemDoacao {
+public class Remedio extends Item {
     
     String nome;
     LocalDate validade;

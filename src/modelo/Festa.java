@@ -6,8 +6,8 @@ public class Festa extends Eventos {
     private int qtdConvidados;
     private BigDecimal valorEntrada;
 
-    public Festa(String Titulo, BigDecimal metaArrecadacao, LocalDateTime dataInicio, LocalDateTime dataFim, int qtdConvidados,  String Causa, BigDecimal valorEntrada) {
-        super(Titulo, metaArrecadacao, dataInicio, dataFim, Causa);
+    public Festa(String Titulo, BigDecimal metaArrecadacao, LocalDateTime dataInicio, LocalDateTime dataFim, int qtdConvidados,  String Causa, BigDecimal valorEntrada, BigDecimal valorArrecadado) {
+        super(Titulo, metaArrecadacao, dataInicio, dataFim, Causa, valorArrecadado);
         this.qtdConvidados = qtdConvidados;
         this.valorEntrada = valorEntrada;
     }
@@ -23,6 +23,15 @@ public class Festa extends Eventos {
     
     public BigDecimal calcularTotalArrecadado() {
         return valorEntrada.multiply(BigDecimal.valueOf(qtdConvidados));
+    }
+    
+    @Override
+    public void encerrar() {
+        super.encerrar();
+        
+        if (getStatusEvento() == StatusEventos.ENCERRADO) {
+            setValorArrecadado(calcularTotalArrecadado());
+        }
     }
 
     @Override

@@ -2,7 +2,7 @@ package modelo;
 
 import java.math.BigDecimal;
 
-public class Dinheiro extends ItemDoacao {
+public class Dinheiro extends Item {
     BigDecimal Valor;
 
     public Dinheiro(BigDecimal Valor, String Descricao){
