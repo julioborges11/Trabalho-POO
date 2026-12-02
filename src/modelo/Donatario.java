@@ -3,7 +3,7 @@ package modelo;
 import contrato.CriadorCampanha;
 import excecao.DadosInvalidosException;
 
-public class Donatario extends PessoaFisica implements CriadorCampanha {
+public class Donatario extends PessoaFisica implements CriadorCampanha, Beneficiario{
     private String dadosBancarios;
     private String pix;
 
@@ -15,7 +15,7 @@ public class Donatario extends PessoaFisica implements CriadorCampanha {
         this.pix = pix; // para receber via pix - j
     }
 
-
+    @Override
     public String getPix(){
         return pix;
     }
@@ -23,6 +23,8 @@ public class Donatario extends PessoaFisica implements CriadorCampanha {
     public void setPix(String pix){
         this.pix = pix; // Pode mudar - j
     }
+
+    @Override
     public String getDadosBancarios(){
         return dadosBancarios;
     }
@@ -35,7 +37,5 @@ public class Donatario extends PessoaFisica implements CriadorCampanha {
     public String getTipoUsuario(){
         return "Donatario (Pessoa solicitante)";
     }
-
-    
 
 }
