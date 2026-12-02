@@ -6,7 +6,7 @@ import excecao.ItemVencidoException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-public abstract class ItemPerecivel extends ItemDoacao {
+public abstract class ItemPerecivel extends Item {
     DateTimeFormatter formatoBR = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private final String nome;
     private final LocalDate validade;

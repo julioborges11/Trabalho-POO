@@ -3,7 +3,7 @@ package modelo;
 import java.time.LocalDate;
 
 <<<<<<< HEAD
-public class Remedio extends Item {
+public class Remedio extends ItemPerecivel{
     
     String nome;
     LocalDate validade;

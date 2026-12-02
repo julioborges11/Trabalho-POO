@@ -4,7 +4,7 @@ import java.time.LocalDate;
 <<<<<<< HEAD
 import java.time.format.DateTimeFormatter;
 
-public class Alimentos extends Item {
+public class Alimentos extends ItemPerecivel {
     
     String nome;
     LocalDate validade;
