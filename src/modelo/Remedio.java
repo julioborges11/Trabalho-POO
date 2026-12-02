@@ -1,8 +1,8 @@
 package modelo;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 
+<<<<<<< HEAD
 public class Remedio extends Item {
     
     String nome;
@@ -17,15 +17,16 @@ public class Remedio extends Item {
     public boolean estaValido() {
         LocalDate hoje = LocalDate.now();
         return !this.validade.isBefore(hoje); 
+=======
+public class Remedio extends ItemPerecivel {
+    public Remedio(String Descricao, String nome, LocalDate validade) {
+        super(Descricao, nome, validade);
+>>>>>>> eb20f04f992899f5fcb6f360f77c9f59af22697f
     }
 
-    public LocalDate getValidade() {
-        return validade;
-    }
     @Override
     public String gerarResumo() {
-        DateTimeFormatter formatoBR = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        return "Remédio: " + getDescricao() + " | Validade: " + validade.format(formatoBR);
+        return "Remédio: " + getNome() + " - " + getDescricao() + " | Validade: " + validadeFormatada();
     }
 }
 

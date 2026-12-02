@@ -1,8 +1,7 @@
 package modelo;
 
-import excecao.ItemVencidoException;
-
 import java.time.LocalDate;
+<<<<<<< HEAD
 import java.time.format.DateTimeFormatter;
 
 public class Alimentos extends Item {
@@ -10,24 +9,16 @@ public class Alimentos extends Item {
     String nome;
     LocalDate validade;
 
+=======
+>>>>>>> eb20f04f992899f5fcb6f360f77c9f59af22697f
 
+public class Alimentos extends ItemPerecivel {
     public Alimentos(String Descricao, String nome, LocalDate validade){
-        super(Descricao);
-        this.nome = nome;
-        if(validade.isBefore(LocalDate.now())) throw new ItemVencidoException(nome, validade);
-        this.validade = validade;
-    }
-    public boolean estaValido() {
-        LocalDate hoje = LocalDate.now();
-        return !this.validade.isBefore(hoje); 
+        super(Descricao, nome, validade);
     }
 
-    public LocalDate getValidade() {
-        return validade;
-    }
     @Override
     public String gerarResumo() {
-        DateTimeFormatter formatoBR = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        return "Alimento: " + getDescricao() + " | Validade: " + validade.format(formatoBR);
+        return "Alimento: " + getNome() + " - " + getDescricao() + " | Validade: " + validadeFormatada();
     }
 }
