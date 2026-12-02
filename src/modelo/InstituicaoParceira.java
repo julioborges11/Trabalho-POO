@@ -3,9 +3,8 @@ package modelo;
 import contrato.CriadorCampanha;
 import excecao.DadosInvalidosException;
 
-public class InstituicaoParceira extends Usuario implements CriadorCampanha {
+public class InstituicaoParceira extends Usuario implements CriadorCampanha, Beneficiario {
     private String cnpj;
-
     private String dadosBancarios;
     private String pix;
     private static final int TAMANHO_CNPJ = 14; //evitar números mágicos
@@ -32,7 +31,8 @@ public class InstituicaoParceira extends Usuario implements CriadorCampanha {
          if(novoCNPJ == null || novoCNPJ.isEmpty()) throw new DadosInvalidosException("CNPJ", novoCNPJ, "CNPJ não pode ser vazio");
         this.cnpj = novoCNPJ; //A Instituição pode mudar de responsável - j
     }
-    
+
+    @Override
     public String getPix(){
         return pix;
     }
@@ -40,6 +40,8 @@ public class InstituicaoParceira extends Usuario implements CriadorCampanha {
     public void setPix(String pix){
         this.pix = pix; // Pode mudar - j
     }
+
+    @Override
     public String getDadosBancarios(){
         return dadosBancarios;
     }
@@ -55,6 +57,6 @@ public class InstituicaoParceira extends Usuario implements CriadorCampanha {
 
     @Override
     public String getTipoUsuario(){
-        return "Instituição"; //criar mais tipos de instituições parceiras?
+        return "Instituição";
     }
 }
