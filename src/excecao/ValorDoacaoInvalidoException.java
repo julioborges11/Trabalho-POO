@@ -1,20 +1,22 @@
 package excecao;
 
-public class ValorDoacaoInvalidoException extends PlataformaDoacaoException {
-    private final double valorInformado;
-    private final double valorMinimo;
+import java.math.BigDecimal;
 
-    public ValorDoacaoInvalidoException(double valorInformado, double valorMinimo){
+public class ValorDoacaoInvalidoException extends PlataformaDoacaoException {
+    private final BigDecimal valorInformado;
+    private final BigDecimal valorMinimo;
+
+    public ValorDoacaoInvalidoException(BigDecimal valorInformado, BigDecimal valorMinimo){
         super("Valor R$ " + valorInformado + " inválido. Mìnimo permitido: R$ " + valorMinimo);
         this.valorInformado = valorInformado;
         this.valorMinimo = valorMinimo;
     }
 
-    public double getValorInformado(){
+    public BigDecimal getValorInformado(){
         return valorInformado;
     }
 
-    public double getValorMinimo(){
+    public BigDecimal getValorMinimo(){
         return valorMinimo;
     }
 }

@@ -1,21 +1,23 @@
 package modelo;
 
+import java.math.BigDecimal;
+
 import excecao.ValorDoacaoInvalidoException;
 
 public class DoacaoMonetaria extends Doacao{
     private final FormaPagamento formaPagamento;
-    private final double valor;
-    public static final int VALOR_MINIMO = 5;
+    private final BigDecimal valor;
+    public static final BigDecimal VALOR_MINIMO = BigDecimal.valueOf(5);
 
     public DoacaoMonetaria(String id, Doador doador, Campanha campanha,
-                           double valor, FormaPagamento formaPagamento){
+                           BigDecimal valor, FormaPagamento formaPagamento){
         super(id, doador, campanha);
-        if(valor < VALOR_MINIMO) throw new ValorDoacaoInvalidoException(valor, VALOR_MINIMO);
+        if(valor == null || valor.compareTo(VALOR_MINIMO) < 0) throw new ValorDoacaoInvalidoException(valor, VALOR_MINIMO);
         this.valor = valor;
         this.formaPagamento = formaPagamento;
     }
 
-    public double valorDoacao(){
+    public BigDecimal valorDoacao(){
         return valor;
     }
 
@@ -27,5 +29,9 @@ public class DoacaoMonetaria extends Doacao{
     @Override
     public TipoDoacao getTipo(){
         return TipoDoacao.MONETARIA;
+    }
+
+    public FormaPagamento getFormaPagamento(){
+        return formaPagamento;
     }
 }

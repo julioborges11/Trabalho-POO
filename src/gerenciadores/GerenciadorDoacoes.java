@@ -1,6 +1,7 @@
 package gerenciadores;
 
 import excecao.DoacaoInexistenteException;
+import excecao.PagamentoException;
 import modelo.*;
 
 import java.math.BigDecimal;
@@ -10,7 +11,14 @@ import java.util.UUID;
 
 public class GerenciadorDoacoes {
 
-    private List<Doacao> doacoesCadastradas;
+    private final List<Doacao> doacoesCadastradas;
+    private final GerenciadorPagamentos gerenciadorPagamentos;
+
+    public GerenciadorDoacoes(GerenciadorPagamentos gerenciadorPagamentos){
+
+        this.gerenciadorPagamentos = gerenciadorPagamentos;
+        this.doacoesCadastradas = new ArrayList<>();
+    }
 
     private boolean jaExisteDoacao(String id){
         return doacoesCadastradas.stream().anyMatch(d -> d.getId().equals(id));
@@ -44,9 +52,6 @@ public class GerenciadorDoacoes {
         doacoesCadastradas.add(doacao);
     }
 
-    public GerenciadorDoacoes(){
-        doacoesCadastradas = new ArrayList<>();
-    }
 
     public List<Doacao> listarDoacoes(){
         return doacoesCadastradas;
@@ -64,16 +69,31 @@ public class GerenciadorDoacoes {
         throw new DoacaoInexistenteException("Doação de id: " + id + " não existe ou não foi cadastrada!");
     }
 
-    public void realizarDoacao(Campanha c, Doador d, FormaPagamento formaPagamento, double valor){
+    public void realizarDoacao(Campanha c, Doador d, FormaPagamento formaPagamento, BigDecimal valor){
 
         validarDoacao(c, d);
 
         String id = gerarId();
 
-        Doacao novaDoacao = new DoacaoMonetaria(id, d, c, valor, formaPagamento);
+        DoacaoMonetaria novaDoacao = new DoacaoMonetaria(id, d, c, valor, formaPagamento);
 
-        //implementar formas de pagamento
+        if(gerenciadorPagamentos.processarPagamento(novaDoacao)){
 
+            cadastrarDoacao(novaDoacao);
+        }
+        else{
+            throw new PagamentoException("Não foi possível realizar o pagamento!");
+        }
+
+    }
+
+    public <T extends ItemDoacao> void realizarDoacao(Campanha c, Doador d, T item){
+
+        validarDoacao(c, d);
+
+        DoacaoItem<T> doacao = new DoacaoItem<>(gerarId(), d, c, item);
+
+        cadastrarDoacao(doacao);
     }
 
 }

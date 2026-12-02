@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PartidasEsportivas extends Eventos {
-    private double valorIngresso;
+    private BigDecimal valorIngresso;
     private String Esporte;
     private String time1;
     private String time2;
@@ -14,7 +14,7 @@ public class PartidasEsportivas extends Eventos {
     private List<ItemDoacao> entradas;
 
 
-    public PartidasEsportivas(String Titulo, BigDecimal metaArrecadacao, LocalDateTime dataInicio, LocalDateTime dataFim, String Esporte,  String Causa, String time1, String time2, double valorIngresso) {
+    public PartidasEsportivas(String Titulo, BigDecimal metaArrecadacao, LocalDateTime dataInicio, LocalDateTime dataFim, String Esporte,  String Causa, String time1, String time2, BigDecimal valorIngresso) {
         super(Titulo, metaArrecadacao, dataInicio, dataFim, Causa);
         this.Esporte = Esporte;
         this.time1 = time1;
