@@ -15,5 +15,7 @@ public abstract class PessoaFisica extends Usuario{
     }
 
     @Override
-    public String getDocumento(){ return cpf; }
+    public String getDocumento(){ 
+        return cpf; 
+    }
 }

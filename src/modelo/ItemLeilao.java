@@ -18,7 +18,7 @@ public class ItemLeilao {
     }
 
     public boolean registrarLance(Doador doador, BigDecimal valorLance) {
-        // Se ninguém deu lance ainda, precisa ser >= lanceMinimo
+
         if (vencedorAtual == null) {
             if (valorLance.compareTo(lanceMinimo) >= 0) {
                 this.maiorLance = valorLance;
@@ -37,9 +37,19 @@ public class ItemLeilao {
         return false;
     }
 
-    public String getNomeItem() { return nomeItem; }
-    public String getDescricao() { return descricao; }
-    public BigDecimal getLanceMinimo() { return lanceMinimo; }
-    public BigDecimal getMaiorLance() { return maiorLance; }
-    public Doador getVencedorAtual() { return vencedorAtual; }
+    public String getNomeItem() { 
+        return nomeItem; 
+    }
+    public String getDescricao() { 
+        return descricao; 
+    }
+    public BigDecimal getLanceMinimo() { 
+        return lanceMinimo; 
+    }
+    public BigDecimal getMaiorLance() { 
+        return maiorLance; 
+    }
+    public Doador getVencedorAtual() { 
+        return vencedorAtual; 
+    }
 }

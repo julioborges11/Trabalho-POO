@@ -1,5 +1,6 @@
 package gerenciadores;
 
+import modelo.Beneficiario;
 import modelo.Doador;
 import modelo.Donatario;
 import modelo.InstituicaoParceira;
@@ -71,7 +72,7 @@ public class GerenciadorUsuarios {
     String termoLower = termoBusca.toLowerCase();
 
     for (Usuario u : usuariosCadastrados) {
-        if (u instanceof Donatario || u instanceof InstituicaoParceira) {
+        if (u instanceof Beneficiario) {
             if (u.getNome().toLowerCase().contains(termoLower)) {
                 resultado.add(u);
             }
