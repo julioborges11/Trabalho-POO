@@ -1,9 +1,10 @@
 package modelo;
 import java.math.BigDecimal;
-import java.util.Date;
 import java.time.LocalDateTime;
 
 public abstract class Eventos implements EventosBeneficentes{
+    private static int contaId = 1;
+
     private String Titulo;
     private BigDecimal metaArrecadacao;
     private LocalDateTime dataInicio;
@@ -11,6 +12,8 @@ public abstract class Eventos implements EventosBeneficentes{
     private StatusEventos status;
     private String Causa;
     private BigDecimal valorArrecadado;
+    private int id;
+
 
 
 
@@ -25,6 +28,7 @@ public abstract class Eventos implements EventosBeneficentes{
         this.status = StatusEventos.PLANEJADO;
         this.Causa = Causa;
         this.valorArrecadado = valorArrecadado;
+        this.id = contaId++;
     }
     
 
@@ -91,6 +95,22 @@ public abstract class Eventos implements EventosBeneficentes{
     public void cancelar(){
         this.status = StatusEventos.CANCELADO;
         executarRegraDeEncerramento();
+    }
+    @Override
+    public int getId(){
+        return id;
+    }
+
+    @Override
+
+    public void setDataFim(LocalDateTime dataFim){
+        this.dataFim = dataFim;
+    }
+
+    @Override
+
+    public void setDataInicio(LocalDateTime dataInicio){
+        this.dataInicio = dataInicio;
     }
 
 

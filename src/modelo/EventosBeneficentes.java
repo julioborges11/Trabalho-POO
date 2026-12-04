@@ -15,5 +15,9 @@ public interface EventosBeneficentes {
     boolean atingiuMeta();
     LocalDateTime getDataInicio(); // Data de inicio
     LocalDateTime getDataFim();
+    void setDataInicio(LocalDateTime dataInicio);
+    void setDataFim(LocalDateTime dataFim);
+    int getId();
+    
 
 }
