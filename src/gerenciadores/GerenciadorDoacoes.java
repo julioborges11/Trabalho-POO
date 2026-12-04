@@ -54,7 +54,7 @@ public class GerenciadorDoacoes {
 
 
     public List<Doacao> listarDoacoes(){
-        return doacoesCadastradas;
+        return List.copyOf(doacoesCadastradas);
     }
 
     public List<Doacao> listarDoacoesPorDoador(Doador doador){
@@ -87,7 +87,7 @@ public class GerenciadorDoacoes {
 
     }
 
-    public <T extends ItemDoacao> void realizarDoacao(Campanha c, Doador d, T item){
+    public <T extends Item> void realizarDoacao(Campanha c, Doador d, T item){
 
         validarDoacao(c, d);
 

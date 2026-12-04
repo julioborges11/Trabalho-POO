@@ -16,14 +16,13 @@ public class GerenciadorPagamentos {
 
         servicos = new EnumMap<>(FormaPagamento.class);
 
-        servicos.put(FormaPagamento.PIX,
-                new PixService());
+        servicos.put(FormaPagamento.PIX, new PixService());
 
-        servicos.put(FormaPagamento.CARTAO_CREDITO,
-                new CartaoCreditoService());
+        servicos.put(FormaPagamento.CARTAO_CREDITO, new CartaoCreditoService());
 
-        servicos.put(FormaPagamento.CARTAO_DEBITO,
-                new CartaoDebitoService());
+        servicos.put(FormaPagamento.CARTAO_DEBITO, new CartaoDebitoService());
+
+        servicos.put(FormaPagamento.BOLETO, new BoletoService());
     }
 
     public boolean processarPagamento(DoacaoMonetaria doacao) {

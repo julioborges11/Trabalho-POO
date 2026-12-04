@@ -56,8 +56,8 @@ public abstract class Eventos implements EventosBeneficentes{
         if (!isAtivo()) {
             throw new IllegalStateException("O evento não está ativo para ser encerrado.");
         }
+        executarRegraDeEncerramento(); // executa a regra de encerramento antes de mudar o status -f
         this.status = StatusEventos.ENCERRADO;
-        executarRegraDeEncerramento();
     }
 
 
@@ -93,8 +93,8 @@ public abstract class Eventos implements EventosBeneficentes{
     } 
     @Override
     public void cancelar(){
+        executarRegraDeEncerramento(); // executa a regra de encerramneto antes de mudar o status -f
         this.status = StatusEventos.CANCELADO;
-        executarRegraDeEncerramento();
     }
     @Override
     public int getId(){
@@ -104,16 +104,22 @@ public abstract class Eventos implements EventosBeneficentes{
     @Override
 
     public void setDataFim(LocalDateTime dataFim){
+        if(dataFim.isBefore(this.dataInicio)){
+            throw new IllegalArgumentException("A data de inicio deve ser <= data de encerramento");
+        }
         this.dataFim = dataFim;
     }
 
     @Override
 
     public void setDataInicio(LocalDateTime dataInicio){
+        if(dataInicio.isAfter(this.dataFim)){
+            throw new IllegalArgumentException("A data de encerramento deve ser >= data de inicio");
+        }
         this.dataInicio = dataInicio;
     }
 
-
+    //adicionei a verificação nos setDatas -f
 
     protected abstract void executarRegraDeEncerramento();
 }

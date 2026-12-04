@@ -49,6 +49,7 @@ public class GerenciadorCampanhas {
     }
 
     //verifica se uma campanha ja foi cadastrada com um certo titulo por um certo criador
+    //portanto um criador de campanhas não pode ter 2 campanhas com o mesmo titulo
     private boolean campanhaJaCadastrada(String titulo, CriadorCampanha criador){
         return campanhas.stream().anyMatch(c -> c.getTitulo().toLowerCase(Locale.ROOT).equals(titulo.toLowerCase(Locale.ROOT))
         && c.getCriador().getDocumento().equals(criador.getDocumento()));
