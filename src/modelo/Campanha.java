@@ -15,15 +15,15 @@ public class Campanha {
 
     private final String id;
     private final CriadorCampanha criador;
-    private List<Doacao> doacoes;
+    private final List<Doacao> doacoes;
     private String titulo;
     private String motivo;
     private CampanhaStatus status;
     private LocalDate dataInicio;
     private LocalDate dataFim;
     private BigDecimal valorMonetarioArrecadado;
-    private final BigDecimal metaMonetaria;
-    private final int metaItens;
+    private BigDecimal metaMonetaria;
+    private int metaItens;
 
     public Campanha(String id, String titulo, String motivo, CriadorCampanha criador, LocalDate dataInicio, LocalDate dataFim, int metaItens, BigDecimal metaMonetaria){
 
@@ -55,24 +55,21 @@ public class Campanha {
 
     }
 
-    public void setTitulo(String titulo) {
-        if(titulo == null || titulo.isBlank())
-            throw new IllegalArgumentException("O titulo não pode ser nulo ou vazio!");
-        this.titulo = titulo;
-    }
 
     public String getTitulo() {
         return titulo;
     }
 
-    public void setMotivo(String motivo) {
-        if(motivo == null || motivo.isBlank())
-            throw new IllegalArgumentException("A descrição não pode ser nula ou vazia!");
-        this.motivo = motivo;
-    }
-
     public String getMotivo() {
         return motivo;
+    }
+
+    public BigDecimal getMetaMonetaria(){
+        return metaMonetaria;
+    }
+
+    public List<Doacao> getDoacoes(){
+        return List.copyOf(doacoes);
     }
 
     public void iniciar(){
@@ -95,10 +92,19 @@ public class Campanha {
     }
 
     public void encerrar(){
-        if(status != CampanhaStatus.INATIVA)
-            status = CampanhaStatus.INATIVA;
-        else
-            throw new IllegalStateException("A campanha já está inativa no momento!");
+        if(status == CampanhaStatus.CANCELADA){
+            throw new CampanhaException(titulo, Motivo.CANCELADA);
+        }
+
+        if(status == CampanhaStatus.INATIVA){
+            throw new CampanhaException(titulo, Motivo.ENCERRADA);
+        }
+
+        if(status != CampanhaStatus.ATIVA){
+            throw new IllegalStateException("A campanha deve estar ativa para ser encerrada!");
+        }
+
+        status = CampanhaStatus.INATIVA;
     }
 
     public void cancelar(){
@@ -165,21 +171,29 @@ public class Campanha {
 
     public void addDoacao(Doacao doacao){
 
-        if(status == CampanhaStatus.INATIVA || status == CampanhaStatus.CANCELADA){
+        if(doacao == null){
+            throw new IllegalArgumentException(
+                    "A doação não pode ser nula!");
+        }
+
+        if(status == CampanhaStatus.INATIVA){
             throw new CampanhaException(titulo, Motivo.ENCERRADA);
         }
 
-        if(doacao == null){
-            throw new IllegalArgumentException("Doação não pode ser nulo!");
+        if(status == CampanhaStatus.CANCELADA){
+            throw new CampanhaException(titulo, Motivo.CANCELADA);
+        }
+
+        if(!isAtiva()){
+            throw new IllegalStateException(
+                    "A campanha não está apta a receber doações!");
+        }
+
+        if(doacao instanceof DoacaoMonetaria dm){
+            valorMonetarioArrecadado = valorMonetarioArrecadado.add(dm.valorDoacao());
         }
 
         doacoes.add(doacao);
-
-        if(doacao.getTipo() == TipoDoacao.MONETARIA){
-            DoacaoMonetaria dm = (DoacaoMonetaria) doacao;
-            valorMonetarioArrecadado = valorMonetarioArrecadado.add(BigDecimal.valueOf(dm.valorDoacao()));
-        }
-
     }
 
     public boolean isAtiva(){
@@ -210,6 +224,68 @@ public class Campanha {
     //calcula a porcentagem do progresso da doação de itens
     public double calcularProgressoItens(){
         return (double) listarDoacoesItens().size()/ (double) metaItens * 100;
+    }
+
+    public void editar(String titulo, String motivo, LocalDate dataInicio, LocalDate dataFim, int metaItens, BigDecimal metaMonetaria){
+
+        // validação do estado da campanha
+
+        if(status == CampanhaStatus.INATIVA){
+            throw new CampanhaException(this.titulo, Motivo.ENCERRADA);
+        }
+
+        if(status == CampanhaStatus.CANCELADA){
+            throw new CampanhaException(this.titulo, Motivo.CANCELADA);
+        }
+
+        // validação dos atributos
+
+        if(titulo == null || titulo.isBlank() || motivo == null || motivo.isBlank()){
+
+            throw new IllegalArgumentException("O título e o motivo não podem ser vazios!");
+        }
+
+        if(dataInicio == null || dataFim == null){
+            throw new IllegalArgumentException("Datas inválidas!");
+        }
+
+        if(dataFim.isBefore(dataInicio)){
+            throw new IllegalArgumentException("A data de fim não pode ser anterior à data de início!");
+        }
+
+        if(metaItens <= 0 || metaMonetaria == null || metaMonetaria.compareTo(BigDecimal.ZERO) <= 0){
+
+            throw new IllegalArgumentException("As metas devem ser maiores que zero!");
+        }
+
+        // validações específicas do status
+
+        LocalDate hoje = LocalDate.now();
+
+        if(status == CampanhaStatus.ATIVA){
+
+            if(!dataInicio.isEqual(this.dataInicio)){
+                throw new IllegalArgumentException("Não é possível alterar a data de início de uma campanha ativa!");
+            }
+
+            if(dataFim.isBefore(hoje)){
+                throw new IllegalArgumentException("A data de encerramento deve ser >= hoje!");
+            }
+        }
+
+        if(status == CampanhaStatus.PLANEJADA && dataInicio.isBefore(hoje)){
+
+            throw new IllegalArgumentException("A data de início deve ser >= hoje!");
+        }
+
+        // alteração dos atributos após todas as validações
+
+        this.titulo = titulo;
+        this.motivo = motivo;
+        this.dataInicio = dataInicio;
+        this.dataFim = dataFim;
+        this.metaItens = metaItens;
+        this.metaMonetaria = metaMonetaria;
     }
 
 }

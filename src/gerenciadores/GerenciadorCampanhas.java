@@ -120,4 +120,12 @@ public class GerenciadorCampanhas {
         c.encerrar();
     }
 
+    public void editarCampanha(String id, CriadorCampanha solicitante, String titulo, String motivo, LocalDate di, LocalDate df, int metaItens, BigDecimal metaMonetaria){
+        Campanha campanhaEditada = buscarCampanhaPorId(id);
+
+        verificarAutorizacao(campanhaEditada, solicitante);
+
+        campanhaEditada.editar(titulo, motivo, di, df, metaItens, metaMonetaria);
+    }
+
 }
