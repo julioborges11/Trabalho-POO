@@ -4,14 +4,17 @@ import excecao.DocumentoJaCadastradoException;
 import modelo.Beneficiario;
 import modelo.Doador;
 import modelo.Donatario;
+import modelo.Eventos;
 import modelo.InstituicaoParceira;
 import modelo.Usuario;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class GerenciadorUsuarios {
+public class GerenciadorUsuarios  {
     private List<Usuario> usuariosCadastrados = new ArrayList<>();
+
+    
 
     public boolean documentoJaCadastrado(String documento) {
         String docLimpo = documento.replaceAll("[^0-9]", "");
@@ -83,5 +86,6 @@ public class GerenciadorUsuarios {
 
     return resultado;
 }
+
 
 }

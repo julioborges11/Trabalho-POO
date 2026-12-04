@@ -1,41 +1,40 @@
 package gerenciadores;
 
-
-import modelo.Beneficiario;
-import modelo.Doador;
-import modelo.Donatario;
 import modelo.Eventos;
-import modelo.InstituicaoParceira;
-import modelo.Usuario;
-import contrato.CriarEventos;
-
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.Comparator;
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Optional;
 
+public class GerenciadorEventos extends GerenciadorBase<Eventos> {
 
-
-public class GerenciadorEventos {
-    private final Map<Integer, Eventos> eventosPorId = new HashMap<>();
-    private int proximoId = 1;
+    public GerenciadorEventos() {
+        super(Eventos.class);
+    }
 
     public Eventos addEvento(Eventos evento) {
-        eventosPorId.put(evento.getId(), evento);
+        @SuppressWarnings("unchecked")
+        Class<? extends Eventos> subclasse = (Class<? extends Eventos>) evento.getClass();
+        if (existeComAtributo(subclasse, "titulo", evento.getTitulo())) {
+            throw new IllegalArgumentException(
+                "Já existe um(a) " + subclasse.getSimpleName() + " com o título: " + evento.getTitulo()
+            );
+        }
+        adicionarRegistro(evento);
         return evento;
-    } //Esse vai ser o instanciador de eventos, como ele é abstrato, precisa uma classe auxiliar e chamar os dois, quando o usuario esquecer um evento, tipo: Eventos novoEvento = FabricaEventos.criarPartidaEsportiva(
-        //titulo, meta, inicio, fim, causa, time1, time2, esporte, entradas
-        //); Isso tem que sair atribuido a um botão
+    }
 
     public Optional<Eventos> obterProximoEvento() {
         LocalDateTime agora = LocalDateTime.now();
-        return eventosPorId.values().stream()
+        return registros.stream()
                 .filter(e -> !e.getDataInicio().isBefore(agora))
                 .min(Comparator.comparing(Eventos::getDataInicio));
     }
 
     public List<Eventos> listarProximosEventos() {
         LocalDateTime agora = LocalDateTime.now();
-        return eventosPorId.values().stream()
+        return registros.stream()
                 .filter(e -> !e.getDataInicio().isBefore(agora))
                 .sorted(Comparator.comparing(Eventos::getDataInicio)
                         .thenComparingInt(Eventos::getId))
@@ -50,18 +49,12 @@ public class GerenciadorEventos {
     }
 
     public void excluirEvento(int id) {
-        Eventos removido = eventosPorId.remove(id);
-        if (removido == null) {
-            throw new NoSuchElementException("Evento não encontrado: " + id);
-        }
+        Eventos evento = buscarObrigatorio(id);
+        removerRegistro(evento);
     }
 
     private Eventos buscarObrigatorio(int id) {
-        Eventos evento = eventosPorId.get(id);
-        if (evento == null) {
-            throw new NoSuchElementException("Evento não encontrado: " + id);
-        }
-        return evento;
+        return buscarPrimeiroPorAtributo(Eventos.class, "id", id)
+                .orElseThrow(() -> new NoSuchElementException("Evento não encontrado: " + id));
     }
 }
-

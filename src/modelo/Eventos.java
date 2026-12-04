@@ -121,9 +121,17 @@ public abstract class Eventos implements EventosBeneficentes{
 
     @Override
 
-    public void setTitulo(String titulo){
-        this.Titulo = titulo;
+    public void setTitulo(String Titulo){
+        this.Titulo = Titulo;
     }
+
+    @Override
+
+    public String getTitulo(){
+        return Titulo;
+    }
+
+
 
 
     //adicionei a verificação nos setDatas -f
