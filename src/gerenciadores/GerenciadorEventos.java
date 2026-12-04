@@ -44,6 +44,7 @@ public class GerenciadorEventos {
 
     public void editarEvento(int id, String novoTitulo, LocalDateTime novaDataInicio, LocalDateTime novaDataFim) {
         Eventos evento = buscarObrigatorio(id);
+        evento.setTitulo(novoTitulo);
         evento.setDataInicio(novaDataInicio);
         evento.setDataFim(novaDataFim);
     }

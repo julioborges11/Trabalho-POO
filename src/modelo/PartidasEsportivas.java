@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PartidasEsportivas extends Eventos {
-    private double valorIngresso;
+    private BigDecimal valorIngresso;
     private String Esporte;
     private String time1;
     private String time2;
@@ -14,7 +14,7 @@ public class PartidasEsportivas extends Eventos {
     private List<Item> entradas;
 
 
-    public PartidasEsportivas(String Titulo, BigDecimal metaArrecadacao, LocalDateTime dataInicio, LocalDateTime dataFim, String Esporte,  String Causa, BigDecimal valorArrecadado, String time1, String time2, double valorIngresso) {
+    public PartidasEsportivas(String Titulo, BigDecimal metaArrecadacao, LocalDateTime dataInicio, LocalDateTime dataFim, String Esporte,  String Causa, BigDecimal valorArrecadado, String time1, String time2, BigDecimal valorIngresso) {
         super(Titulo, metaArrecadacao, dataInicio, dataFim, Causa, valorArrecadado);
         this.Esporte = Esporte;
         this.time1 = time1;
@@ -42,8 +42,8 @@ protected void executarRegraDeEncerramento() {
         }
     }
 
-    if (this.valorIngresso > 0 && this.Publico > 0) {
-        BigDecimal bilheteria = BigDecimal.valueOf(this.valorIngresso).multiply(BigDecimal.valueOf(this.Publico));
+    if (this.valorIngresso.compareTo(BigDecimal.ZERO) > 0 && this.Publico > 0) {
+        BigDecimal bilheteria = valorIngresso.multiply(BigDecimal.valueOf(this.Publico));
         total = total.add(bilheteria);
     }
 

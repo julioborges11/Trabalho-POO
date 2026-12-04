@@ -17,6 +17,7 @@ public interface EventosBeneficentes {
     LocalDateTime getDataFim();
     void setDataInicio(LocalDateTime dataInicio);
     void setDataFim(LocalDateTime dataFim);
+    public void setTitulo(String titulo);
     int getId();
     
 

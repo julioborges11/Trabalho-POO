@@ -119,6 +119,13 @@ public abstract class Eventos implements EventosBeneficentes{
         this.dataInicio = dataInicio;
     }
 
+    @Override
+
+    public void setTitulo(String titulo){
+        this.Titulo = titulo;
+    }
+
+
     //adicionei a verificação nos setDatas -f
 
     protected abstract void executarRegraDeEncerramento();
