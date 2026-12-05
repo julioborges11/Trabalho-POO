@@ -15,7 +15,7 @@ public class Vestuario extends Item {
         return tipo;
     }
     public String getTamanho(){
-        return tipo;
+        return tamanho;
     }
     @Override
     public String gerarResumo() {

@@ -36,19 +36,5 @@ public class Corridas extends Eventos {
         return valorEntrada.multiply(BigDecimal.valueOf(qtdCorredores));
     }
 
-    @Override
-    public void encerrar() {
-        super.encerrar();
-        
-        if (getStatusEvento() == StatusEventos.ENCERRADO) {
-            setValorArrecadado(calcularTotalArrecadado());
-        }
-    }
-
-    @Override
-    protected void executarRegraDeEncerramento() {
-        throw new UnsupportedOperationException("Unimplemented method 'executarRegraDeEncerramento'");
-    }
-
     
 }

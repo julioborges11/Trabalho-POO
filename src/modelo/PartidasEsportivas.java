@@ -24,12 +24,6 @@ public class PartidasEsportivas extends Eventos {
     }
 
 
-
-    @Override
-protected void executarRegraDeEncerramento() {
-    setValorArrecadado(calcularTotalArrecadado());
-}
-
     @Override
     public BigDecimal calcularTotalArrecadado() {
         BigDecimal total = BigDecimal.ZERO;
@@ -49,15 +43,6 @@ protected void executarRegraDeEncerramento() {
 
     return total;
 }
-
-    @Override
-    public void encerrar() {
-        super.encerrar();
-        
-        if (getStatusEvento() == StatusEventos.ENCERRADO) {
-            setValorArrecadado(calcularTotalArrecadado());
-        }
-    }
 
     public void registrarEntrada(Item item) {
     if (item != null) {

@@ -74,24 +74,8 @@ public class Leilao extends Eventos {
         return total;
     }
 
-    
-
-    @Override
-    public void encerrar() {
-        super.encerrar();
-        
-        if (getStatusEvento() == StatusEventos.ENCERRADO) {
-            setValorArrecadado(calcularTotalArrecadado());
-        }
-    }
-
     public ArrayList<ItemLeilao> getItens() {
         return itens;
     }
 
-    @Override
-    protected void executarRegraDeEncerramento() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'executarRegraDeEncerramento'");
-    }
 }

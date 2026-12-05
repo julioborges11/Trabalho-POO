@@ -16,7 +16,7 @@ public class GerenciadorEventos extends GerenciadorBase<Eventos> {
     public Eventos addEvento(Eventos evento) {
         @SuppressWarnings("unchecked")
         Class<? extends Eventos> subclasse = (Class<? extends Eventos>) evento.getClass();
-        if (existeComAtributo(subclasse, "titulo", evento.getTitulo())) {
+        if (existeComAtributo(subclasse, "Titulo", evento.getTitulo())) {
             throw new IllegalArgumentException(
                 "Já existe um(a) " + subclasse.getSimpleName() + " com o título: " + evento.getTitulo()
             );

@@ -59,14 +59,17 @@ public class GerenciadorCampanhas {
         return List.copyOf(campanhas);
     }
 
-    public void cadastrarCampanha(String titulo, String motivo, CriadorCampanha criador, LocalDate dataInicio, LocalDate dataFim, int metaItens, BigDecimal metaMonetaria){
+    public Campanha cadastrarCampanha(String titulo, String motivo, CriadorCampanha criador, LocalDate dataInicio, LocalDate dataFim, int metaItens, BigDecimal metaMonetaria){
 
         String id = gerarId();
 
         if(campanhaJaCadastrada(titulo, criador))
             throw new CampanhaDuplicadaException("Uma campanha de titulo (" + titulo + ") ja foi cadastrada pelo usuario de documento (" + criador.getDocumento() + ")!");
 
-        campanhas.add(new Campanha(id, titulo, motivo, criador, dataInicio, dataFim, metaItens, metaMonetaria));
+        Campanha nova = new Campanha(id, titulo, motivo, criador, dataInicio, dataFim, metaItens, metaMonetaria);
+
+        campanhas.add(nova);
+        return nova;
     }
 
     public Campanha buscarCampanhaPorId(String id){

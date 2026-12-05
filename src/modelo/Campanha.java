@@ -193,6 +193,10 @@ public class Campanha {
             valorMonetarioArrecadado = valorMonetarioArrecadado.add(dm.valorDoacao());
         }
 
+        if(doacao instanceof DoacaoItem<?> di && di.getItem() instanceof Dinheiro d){
+            valorMonetarioArrecadado = valorMonetarioArrecadado.add(d.getValor());
+        }
+
         doacoes.add(doacao);
     }
 
@@ -207,7 +211,7 @@ public class Campanha {
     }
 
     public List<Doacao> listarDoacoesItens(){
-        return doacoes.stream().filter(doacao -> doacao.getTipo() == TipoDoacao.ITEM).toList();
+        return doacoes.stream().filter(doacao -> doacao instanceof DoacaoItem).toList();
     }
 
     public BigDecimal calcularValorArrecadado(){

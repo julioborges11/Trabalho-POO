@@ -56,13 +56,17 @@ public abstract class Eventos implements EventosBeneficentes{
         if (!isAtivo()) {
             throw new IllegalStateException("O evento não está ativo para ser encerrado.");
         }
-        executarRegraDeEncerramento(); // executa a regra de encerramento antes de mudar o status -f
+
+        this.valorArrecadado = calcularTotalArrecadado();
         this.status = StatusEventos.ENCERRADO;
     }
 
 
     @Override
     public boolean atingiuMeta() {
+        if (status == StatusEventos.ENCERRADO) {
+            return valorArrecadado.compareTo(metaArrecadacao) >= 0;
+        }
         return calcularTotalArrecadado().compareTo(metaArrecadacao) >= 0;
     }
 
@@ -83,17 +87,16 @@ public abstract class Eventos implements EventosBeneficentes{
         return dataFim;
     }
 
-    public void setValorArrecadado(BigDecimal ValorArrecadado){
-        this.valorArrecadado = ValorArrecadado;
-    }
-
     @Override
     public BigDecimal getMetaArrecadacao(){
         return metaArrecadacao;
-    } 
+    }
+
     @Override
     public void cancelar(){
-        executarRegraDeEncerramento(); // executa a regra de encerramneto antes de mudar o status -f
+        if (status != StatusEventos.PLANEJADO && status != StatusEventos.ATIVO) {
+            throw new IllegalStateException("Só é possível cancelar um evento planejado ou ativo.");
+        }
         this.status = StatusEventos.CANCELADO;
     }
     @Override
@@ -131,10 +134,4 @@ public abstract class Eventos implements EventosBeneficentes{
         return Titulo;
     }
 
-
-
-
-    //adicionei a verificação nos setDatas -f
-
-    protected abstract void executarRegraDeEncerramento();
 }

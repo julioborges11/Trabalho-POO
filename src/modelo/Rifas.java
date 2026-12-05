@@ -15,13 +15,6 @@ public class Rifas extends Eventos {
        this.BilheteDaRifa = new ArrayList<>();
     }
 
-    
-
-    @Override
-    protected void executarRegraDeEncerramento() {
-        throw new UnsupportedOperationException("Unimplemented method 'executarRegraDeEncerramento'");
-    }
-
 
 
     @Override

@@ -24,20 +24,6 @@ public class Festa extends Eventos {
     public BigDecimal calcularTotalArrecadado() {
         return valorEntrada.multiply(BigDecimal.valueOf(qtdConvidados));
     }
-    
-    @Override
-    public void encerrar() {
-        super.encerrar();
-        
-        if (getStatusEvento() == StatusEventos.ENCERRADO) {
-            setValorArrecadado(calcularTotalArrecadado());
-        }
-    }
-
-    @Override
-    protected void executarRegraDeEncerramento() {
-        throw new UnsupportedOperationException("Unimplemented method 'executarRegraDeEncerramento'");
-    }
 
     
 }

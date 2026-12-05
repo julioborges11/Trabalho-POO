@@ -37,13 +37,11 @@ public class GerenciadorDoacoes {
     private void validarDoacao(Campanha c, Doador d){
 
         if(c == null || d == null){
-            throw new IllegalArgumentException(
-                    "Campanha ou doador inválido!");
+            throw new IllegalArgumentException("Campanha ou doador inválido!");
         }
 
         if(!c.isAtiva()){
-            throw new IllegalStateException(
-                    "Esta campanha não está ativa!");
+            throw new IllegalStateException("Esta campanha não está ativa!");
         }
     }
 
@@ -90,6 +88,10 @@ public class GerenciadorDoacoes {
     public <T extends Item> void realizarDoacao(Campanha c, Doador d, T item){
 
         validarDoacao(c, d);
+
+        if(item == null){
+            throw new IllegalArgumentException("O item não pode ser NULO!");
+        }
 
         DoacaoItem<T> doacao = new DoacaoItem<>(gerarId(), d, c, item);
 
