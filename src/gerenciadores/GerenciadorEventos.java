@@ -43,9 +43,8 @@ public class GerenciadorEventos extends GerenciadorBase<Eventos> {
 
     public void editarEvento(int id, String novoTitulo, LocalDateTime novaDataInicio, LocalDateTime novaDataFim) {
         Eventos evento = buscarObrigatorio(id);
+        evento.setPeriodo(novaDataInicio, novaDataFim);
         evento.setTitulo(novoTitulo);
-        evento.setDataInicio(novaDataInicio);
-        evento.setDataFim(novaDataFim);
     }
 
     public void excluirEvento(int id) {

@@ -1,6 +1,8 @@
 package main;
 
 import excecao.EntradaEncerradaException;
+import excecao.DoacaoInexistenteException;
+import excecao.PagamentoException;
 import excecao.PlataformaDoacaoException;
 import gerenciadores.*;
 import modelo.*;
@@ -21,10 +23,20 @@ public class TesteDoacoes {
         Donatario criador = usuarios.cadastrarDonatario("Rui", "rui@example.org", "12345678902", "Conta de exemplo", "rui@example.org");
         LocalDate hoje = LocalDate.now();
         for (String titulo : List.of("Campanha de inverno", "Apoio à comunidade")) {
-            Campanha c = campanhas.cadastrarCampanha(titulo, "Apoio a famílias", criador, hoje,
-                    hoje.plusDays(7), 10, new BigDecimal("500"));
+            Campanha c = cadastrarExemplo(titulo, criador, hoje);
             campanhas.iniciarCampanha(c.getId(), criador);
         }
+        cadastrarExemplo("Material escolar", criador, hoje.plusDays(1));
+        Campanha cancelada = cadastrarExemplo("Feira solidária", criador, hoje);
+        campanhas.cancelarCampanha(cancelada.getId(), criador);
+        Campanha encerrada = cadastrarExemplo("Cestas de alimentos", criador, hoje);
+        campanhas.iniciarCampanha(encerrada.getId(), criador);
+        campanhas.encerrarCampanha(encerrada.getId(), criador);
+    }
+
+    private Campanha cadastrarExemplo(String titulo, Donatario criador, LocalDate inicio) {
+        return campanhas.cadastrarCampanha(titulo, "Apoio a famílias", criador, inicio,
+                inicio.plusDays(7), 10, new BigDecimal("500"));
     }
 
     public static void main(String[] args) {
@@ -70,14 +82,15 @@ public class TesteDoacoes {
                 }
             } catch (EntradaEncerradaException e) {
                 return;
-            } catch (PlataformaDoacaoException e) {
+            } catch (PlataformaDoacaoException | DoacaoInexistenteException | PagamentoException
+                     | IllegalArgumentException | IllegalStateException e) {
                 System.out.println("Operação recusada: " + e.getMessage());
             }
         }
     }
 
     private void doar(int opcao) {
-        Campanha c = entrada.escolher("Campanha de destino", campanhas.buscarCampanhasAtivas(), Campanha::getTitulo);
+        Campanha c = entrada.escolher("Campanha de destino", campanhas.listarCampanhas(), this::tituloComStatus);
         switch (opcao) {
             case 2:
                 FormaPagamento forma = entrada.escolher("Forma de pagamento", List.of(FormaPagamento.values()), Enum::name);
@@ -107,8 +120,13 @@ public class TesteDoacoes {
         }
     }
 
+    private String tituloComStatus(Campanha c) {
+        String status = c.getStatus() == CampanhaStatus.INATIVA ? "ENCERRADA" : c.getStatus().name();
+        return c.getTitulo() + " (" + status + ")";
+    }
+
     private void mostrarSaldo(Campanha c) {
-        System.out.printf("%s | R$ %.2f de %.2f | %d de %d itens%n", c.getTitulo(),
+        System.out.printf("%s | R$ %.2f de %.2f | %d de %d itens%n", tituloComStatus(c),
                 c.calcularValorArrecadado(), c.getMetaMonetaria(), c.listarDoacoesItens().size(), c.getMetaItens());
     }
 

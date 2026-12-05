@@ -1,6 +1,7 @@
 package main;
 
 import excecao.EntradaEncerradaException;
+import excecao.DocumentoJaCadastradoException;
 import excecao.PlataformaDoacaoException;
 import gerenciadores.GerenciadorUsuarios;
 import modelo.*;
@@ -55,7 +56,7 @@ public class TesteUsuarios {
                 }
             } catch (EntradaEncerradaException e) {
                 return;
-            } catch (PlataformaDoacaoException e) {
+            } catch (PlataformaDoacaoException | DocumentoJaCadastradoException e) {
                 System.out.println("Operação recusada: " + e.getMessage());
             }
         }

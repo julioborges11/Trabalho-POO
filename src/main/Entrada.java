@@ -25,37 +25,41 @@ final class Entrada {
         }
         if (valor.isEmpty()) throw new DadosInvalidosException(rotulo, "não pode ser vazio");
         return valor;
-        }
+    }
 
     int inteiro(String rotulo) {
+        String valor = ler(rotulo);
         try {
-            return Integer.parseInt(ler(rotulo));
+            return Integer.parseInt(valor);
         } catch (NumberFormatException e) {
-            throw new DadosInvalidosException(rotulo, ler(rotulo), "deve ser um número inteiro");
+            throw new DadosInvalidosException(rotulo, valor, "deve ser um número inteiro");
         }
     }
 
     BigDecimal decimal(String rotulo) {
+        String valor = ler(rotulo);
         try {
-            return new BigDecimal(ler(rotulo).replace(',', '.'));
+            return new BigDecimal(valor.replace(',', '.'));
         } catch (NumberFormatException e) {
-            throw new DadosInvalidosException(rotulo, ler(rotulo), "deve ser um decimal");
+            throw new DadosInvalidosException(rotulo, valor, "deve ser um decimal");
         }
     }
 
     LocalDate data(String rotulo) {
+        String valor = ler(rotulo + " (aaaa-mm-dd)");
         try {
-            return LocalDate.parse(ler(rotulo + " (aaaa-mm-dd)"));
+            return LocalDate.parse(valor);
         } catch (DateTimeParseException e) {
-            throw new DadosInvalidosException(rotulo, ler(rotulo + " (aaaa-mm-dd)"), "use o formato aaaa-mm-dd");
+            throw new DadosInvalidosException(rotulo, valor, "use o formato aaaa-mm-dd");
         }
     }
 
     LocalDateTime horario(String rotulo) {
+        String valor = ler(rotulo + " (aaaa-mm-dd hh:mm)");
         try {
-            return LocalDateTime.parse(ler(rotulo + " (aaaa-mm-dd hh:mm)").replace(' ', 'T'));
+            return LocalDateTime.parse(valor.replace(' ', 'T'));
         } catch (DateTimeParseException e) {
-            throw new DadosInvalidosException(rotulo, ler(rotulo + " (aaaa-mm-dd hh:mm)"), "use o formato aaaa-mm-dd hh:mm");
+            throw new DadosInvalidosException(rotulo, valor, "use o formato aaaa-mm-dd hh:mm");
         }
     }
 
@@ -64,8 +68,8 @@ final class Entrada {
         for (int i = 0; i < opcoes.size(); i++) {
             System.out.printf("%d - %s%n", i + 1, descricao.apply(opcoes.get(i)));
         }
-        int indice = inteiro(rotulo) - 1;
-        if (indice < 0 || indice >= opcoes.size()) throw new DadosInvalidosException(rotulo, String.valueOf(indice), "opção fora da lista");
-        return opcoes.get(indice);
+        int opcao = inteiro(rotulo);
+        if (opcao < 1 || opcao > opcoes.size()) throw new DadosInvalidosException(rotulo, String.valueOf(opcao), "opção fora da lista");
+        return opcoes.get(opcao - 1);
     }
 }

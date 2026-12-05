@@ -18,13 +18,9 @@ public abstract class Eventos implements EventosBeneficentes{
 
 
     public Eventos(String Titulo, BigDecimal metaArrecadacao, LocalDateTime dataInicio, LocalDateTime dataFim, String Causa, BigDecimal valorArrecadado) {
-        if (dataFim.isBefore(dataInicio)) {
-            throw new IllegalArgumentException("A data de fim não pode ser anterior à data de início.");
-        }
+        setPeriodo(dataInicio, dataFim);
         this.Titulo = Titulo;
         this.metaArrecadacao = metaArrecadacao;
-        this.dataInicio = dataInicio;
-        this.dataFim = dataFim;
         this.status = StatusEventos.PLANEJADO;
         this.Causa = Causa;
         this.valorArrecadado = valorArrecadado;
@@ -107,19 +103,21 @@ public abstract class Eventos implements EventosBeneficentes{
     @Override
 
     public void setDataFim(LocalDateTime dataFim){
-        if(dataFim.isBefore(this.dataInicio)){
-            throw new IllegalArgumentException("A data de inicio deve ser <= data de encerramento");
-        }
-        this.dataFim = dataFim;
+        setPeriodo(this.dataInicio, dataFim);
     }
 
     @Override
 
     public void setDataInicio(LocalDateTime dataInicio){
-        if(dataInicio.isAfter(this.dataFim)){
-            throw new IllegalArgumentException("A data de encerramento deve ser >= data de inicio");
+        setPeriodo(dataInicio, this.dataFim);
+    }
+
+    public final void setPeriodo(LocalDateTime dataInicio, LocalDateTime dataFim) {
+        if (dataInicio == null || dataFim == null || dataFim.isBefore(dataInicio)) {
+            throw new IllegalArgumentException("Informe início e fim válidos, com o fim igual ou posterior ao início.");
         }
         this.dataInicio = dataInicio;
+        this.dataFim = dataFim;
     }
 
     @Override

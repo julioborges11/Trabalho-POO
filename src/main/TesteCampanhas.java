@@ -2,6 +2,8 @@ package main;
 
 import contrato.CriadorCampanha;
 import excecao.EntradaEncerradaException;
+import excecao.CampanhaDuplicadaException;
+import excecao.PlataformaCampanhaException;
 import excecao.PlataformaDoacaoException;
 import gerenciadores.*;
 import modelo.*;
@@ -78,7 +80,8 @@ public class TesteCampanhas {
                 }
             } catch (EntradaEncerradaException e) {
                 return;
-            } catch (PlataformaDoacaoException e) {
+            } catch (PlataformaDoacaoException | CampanhaDuplicadaException | PlataformaCampanhaException
+                     | SecurityException | IllegalArgumentException | IllegalStateException e) {
                 System.out.println("Operação recusada: " + e.getMessage());
             }
         }

@@ -7,6 +7,7 @@ import modelo.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 
 public class TesteEventos {
@@ -30,6 +31,7 @@ public class TesteEventos {
             System.out.println("8 - Encerrar");
             System.out.println("9 - Cancelar");
             System.out.println("10 - Consultar arrecadação");
+            System.out.println("11 - Vender bilhete de rifa");
             System.out.println("0 - Sair");
             try {
                 int opcao = entrada.inteiro("Opção");
@@ -56,13 +58,18 @@ public class TesteEventos {
                     case 10:
                         operar(opcao, entrada.escolher("Evento", eventos.listarTodos(), this::resumo));
                         break;
+                    case 11:
+                        Rifas rifa = entrada.escolher("Rifa", eventos.listarPorSubclasse(Rifas.class), this::resumo);
+                        int numero = rifa.venderBilhete(entrada.decimal("Valor do bilhete (R$)"));
+                        System.out.println("Bilhete nº " + numero + " vendido.");
+                        break;
                     default:
                         System.out.println("Opção inválida.");
                         break;
                 }
             } catch (EntradaEncerradaException e) {
                 return;
-            } catch (PlataformaDoacaoException e) {
+            } catch (PlataformaDoacaoException | NoSuchElementException | IllegalArgumentException | IllegalStateException e) {
                 System.out.println("Operação recusada: " + e.getMessage());
             }
         }

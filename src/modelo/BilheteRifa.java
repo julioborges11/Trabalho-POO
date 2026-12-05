@@ -36,7 +36,6 @@ public class BilheteRifa {
         } else {
             System.out.println("O bilhete já foi vendido");
         }
-        System.out.println("Seu numero é: ");
         return numero;
     }
 
