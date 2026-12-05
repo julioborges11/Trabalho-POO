@@ -1,11 +1,13 @@
 package main;
 
+import excecao.EntradaEncerradaException;
+import excecao.PlataformaDoacaoException;
 import gerenciadores.*;
 import modelo.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.NoSuchElementException;
+
 
 public class TesteDoacoes {
     private final Entrada entrada = new Entrada();
@@ -66,9 +68,9 @@ public class TesteDoacoes {
                         System.out.println("Opção inválida.");
                         break;
                 }
-            } catch (NoSuchElementException e) {
+            } catch (EntradaEncerradaException e) {
                 return;
-            } catch (RuntimeException e) {
+            } catch (PlataformaDoacaoException e) {
                 System.out.println("Operação recusada: " + e.getMessage());
             }
         }

@@ -1,9 +1,11 @@
 package main;
 
+import excecao.EntradaEncerradaException;
+import excecao.PlataformaDoacaoException;
 import gerenciadores.GerenciadorUsuarios;
 import modelo.*;
 import java.util.List;
-import java.util.NoSuchElementException;
+
 
 public class TesteUsuarios {
     private final Entrada entrada = new Entrada();
@@ -51,9 +53,9 @@ public class TesteUsuarios {
                         System.out.println("Opção inválida.");
                         break;
                 }
-            } catch (NoSuchElementException e) {
+            } catch (EntradaEncerradaException e) {
                 return;
-            } catch (RuntimeException e) {
+            } catch (PlataformaDoacaoException e) {
                 System.out.println("Operação recusada: " + e.getMessage());
             }
         }

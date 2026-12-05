@@ -1,11 +1,13 @@
 package main;
 
 import contrato.CriadorCampanha;
+import excecao.EntradaEncerradaException;
+import excecao.PlataformaDoacaoException;
 import gerenciadores.*;
 import modelo.*;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.NoSuchElementException;
+
 
 public class TesteCampanhas {
     private final Entrada entrada = new Entrada();
@@ -74,9 +76,9 @@ public class TesteCampanhas {
                         System.out.println("Opção inválida.");
                         break;
                 }
-            } catch (NoSuchElementException e) {
+            } catch (EntradaEncerradaException e) {
                 return;
-            } catch (RuntimeException e) {
+            } catch (PlataformaDoacaoException e) {
                 System.out.println("Operação recusada: " + e.getMessage());
             }
         }
